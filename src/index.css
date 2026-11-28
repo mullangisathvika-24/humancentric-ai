@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --hc-canvas: #F6F3EB;
+  --hc-surface: #FFFFFF;
+  --hc-surface-muted: #EEECE3;
+  --hc-ink: #222522;
+  --hc-ink-muted: #68675F;
+  --hc-cobalt: #315CDB;
+  --hc-coral: #F07855;
+  --hc-lime: #B7D66B;
+  --hc-botanical: #34785B;
+  --hc-stone: #E3E0D6;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--hc-canvas);
+  color: var(--hc-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+kbd,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Primary Playful Intelligence Surfaces */
+.hc-surface {
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-stone);
+  box-shadow: 0 1px 2px rgba(34, 37, 34, 0.03), 0 4px 12px rgba(34, 37, 34, 0.03);
+}
+
+.hc-well {
+  background-color: var(--hc-surface-muted);
+  border: 1px solid var(--hc-stone);
+}
+
+.hc-paper-rule {
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(227, 224, 214, 0.55) 32px);
+  background-size: 100% 32px;
+}
+
+/* Tactile Press & Subtle Transitions */
+.hc-press {
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.16s ease,
+              border-color 0.16s ease,
+              color 0.16s ease,
+              box-shadow 0.16s ease;
+}
+
+.hc-press:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* Clean Warm Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5D1C5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B3A5;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Audio & Recording Feedback */
+.vu-bar {
+  transition: height 0.08s cubic-bezier(0, 0.5, 0.5, 1);
+}
+
+@keyframes recordPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.recording-indicator {
+  animation: recordPulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording-indicator,
+  .animate-fadeIn,
+  .animate-fade-in {
+    animation: none !important;
+  }
+
+  .hc-press,
+  .vu-bar {
+    transition: none !important;
+  }
+}
